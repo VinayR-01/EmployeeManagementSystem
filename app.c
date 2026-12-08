@@ -1,0 +1,102 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Employee {
+    int id;
+    char name[50];
+    float salary;
+};
+
+struct Employee employees[100];
+int count = 0;
+
+// Add employee
+void addEmployee() {
+    if (count >= 100) {
+        printf("Employee limit reached!\n");
+        return;
+    }
+
+    printf("Enter Employee ID: ");
+    scanf("%d", &employees[count].id);
+
+    printf("Enter Employee Name: ");
+    scanf(" %49[^\n]", employees[count].name);
+
+    printf("Enter Salary: ");
+    scanf("%f", &employees[count].salary);
+
+    count++;
+
+    printf("Employee added successfully!\n");
+}
+
+// Display all employees
+void displayEmployees() {
+
+}
+
+// Search employee by ID
+void searchEmployee() {
+   
+}
+
+// Update employee details
+void updateEmployee() {
+
+}
+
+// Delete employee
+void deleteEmployee() {
+   
+}
+
+// Main function
+int main() {
+    int choice;
+
+    do {
+        printf("\n===== Employee Management System =====\n");
+        printf("1. Add Employee\n");
+        printf("2. Display Employees\n");
+        printf("3. Search Employee\n");
+        printf("4. Update Employee\n");
+        printf("5. Delete Employee\n");
+        printf("6. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                addEmployee();
+                break;
+
+            case 2:
+                displayEmployees();
+                break;
+
+            case 3:
+                searchEmployee();
+                break;
+
+            case 4:
+                updateEmployee();
+                break;
+
+            case 5:
+                deleteEmployee();
+                break;
+
+            case 6:
+                printf("Exiting program...\n");
+                break;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
