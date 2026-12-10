@@ -48,7 +48,20 @@ void updateEmployee() {
 
 // Delete employee
 void deleteEmployee() {
-   
+int id;
+printf("Enter Employee ID to delete: ");
+scanf("%d", &id);
+for (int i = 0; i < count; i++) {
+if (employees[i].id == id) {
+for (int j = i; j < count - 1; j++) {
+employees[j] = employees[j + 1];
+}
+count--;
+}
+}
+printf("Employee deleted successfully!\n");
+return;
+printf("Employee not found!\n");   
 }
 
 // Main function
