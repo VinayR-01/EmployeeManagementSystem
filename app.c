@@ -33,7 +33,16 @@ void addEmployee() {
 
 // Display all employees
 void displayEmployees() {
-
+if (count == 0) {
+printf("No employees found!\n");
+return;
+}
+printf("\n--- Employee Records ---\n");
+for (int i = 0; i < count; i++) {
+printf("\nID: %d\n", employees[i].id);
+printf("Name: %s\n", employees[i].name);
+printf("Salary: %.2f\n", employees[i].salary);
+}
 }
 
 // Search employee by ID
