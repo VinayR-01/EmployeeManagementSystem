@@ -38,7 +38,19 @@ void displayEmployees() {
 
 // Search employee by ID
 void searchEmployee() {
-   
+int id;
+printf("Enter Employee ID to search: ");
+scanf("%d", &id);
+for (int i = 0; i < count; i++) {
+if (employees[i].id == id) {
+printf("\nEmployee Found!\n");
+printf("ID: %d\n", employees[i].id);
+printf("Name: %s\n", employees[i].name);
+printf("Salary: %.2f\n", employees[i].salary);
+return;
+}
+}
+printf("Employee not found!\n");
 }
 
 // Update employee details
