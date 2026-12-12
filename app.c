@@ -64,7 +64,20 @@ printf("Employee not found!\n");
 
 // Update employee details
 void updateEmployee() {
-
+int id;
+    printf("Enter Employee ID to update: ");
+    scanf("%d", &id);
+    for (int i = 0; i < count; i++) 
+    { 
+        if (employees[i].id == id)
+        {
+            printf("Enter new name: ");
+            scanf(" %49[^\n]", employees[i].name);
+            printf("Enter new salary: ");
+            scanf("%f", &employees[i].salary);
+        }
+    }
+    printf("Employee updated successfully!\n"); return; printf("Employee not found!\n");
 }
 
 // Delete employee
